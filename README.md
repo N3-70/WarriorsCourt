@@ -1,28 +1,25 @@
 # WarriorsCourt
 
-A compact Golden State Warriors-inspired Rainmeter collection for Windows 11.
+An unofficial Golden State Warriors-inspired Rainmeter collection for Windows 11. Separate widgets, dark navy panels, electric-blue borders, gold accents, and real player photography.
 
-## Skins
-- Clock — digital time and date
-- NoticeBoard — editable personal reminders; no basketball statistics
+## Widgets
+- Clock — bold digital time and date
+- NoticeBoard — editable personal reminders with photos of Stephen Curry, Klay Thompson, and Draymond Green
 - RAM — live memory-use monitor
-- Weather — current conditions from wttr.in
+- Weather — current conditions (default location: Harare)
 - Calendar — current month
 
-Each skin is separate and independently movable/loadable.
+No basketball statistics are included.
 
-## Install
-1. Install Rainmeter.
-2. On GitHub choose **Code → Download ZIP**, then extract it.
-3. Copy the **WarriorsCourt** folder into `Documents\Rainmeter\Skins\`.
-4. In Rainmeter choose **Manage → Refresh all**.
-5. Expand WarriorsCourt and load each skin's `.ini` file.
+## Install or update
+1. Download the repository ZIP using **Code → Download ZIP** and extract it.
+2. Open the extracted folder and run **Install-WarriorsCourt.ps1** using PowerShell.
+3. The installer copies the skins into Documents\Rainmeter\Skins\WarriorsCourt and downloads the credited player photos into @Resources.
+4. In Rainmeter, choose **Refresh all**, then load each skin's .ini file again if needed.
 
 ## Customise
-- Edit `BoardText` in `NoticeBoard.ini` to change reminders.
-- Edit `Location` in `Weather.ini` to change the weather location (default: Harare).
-- Edit colours and sizes in each skin's `.ini`.
+- Edit BoardText in NoticeBoard.ini to change your reminders.
+- Edit Location in Weather.ini to change the weather location.
+- Move and resize each skin independently in Rainmeter.
 
-Weather needs an internet connection. The skins use Rainmeter's built-in measures and WebParser plugin.
-
-Palette: charcoal, white, grey, Warriors blue and gold.
+Photos are downloaded from Wikimedia Commons at install time. See [PHOTO-CREDITS.md](PHOTO-CREDITS.md) for photographer and license information.
