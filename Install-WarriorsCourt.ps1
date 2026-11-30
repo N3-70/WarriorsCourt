@@ -22,8 +22,18 @@ $photos = @(
 
 foreach ($photo in $photos) {
     $destination = Join-Path $assets $photo.Name
-    Write-Host "Downloading $($photo.Name)..."
-    Invoke-WebRequest -Uri $photo.Url -OutFile $destination -UseBasicParsing
+    if (Test-Path $destination) {
+        Write-Host "$($photo.Name) already exists - keeping your photo." -ForegroundColor DarkGray
+        continue
+    }
+
+    try {
+        Write-Host "Downloading $($photo.Name)..."
+        Invoke-WebRequest -Uri $photo.Url -OutFile $destination -UseBasicParsing
+    }
+    catch {
+        Write-Host "Could not download $($photo.Name). You can add it to $assets later." -ForegroundColor Yellow
+    }
 }
 
 $rainmeter = Get-Process -Name Rainmeter -ErrorAction SilentlyContinue | Select-Object -First 1
@@ -32,5 +42,5 @@ if ($rainmeter) {
 }
 
 Write-Host ""
-Write-Host "WarriorsCourt has been updated. In Rainmeter, load the five skins again if needed." -ForegroundColor Green
+Write-Host "WarriorsCourt has been updated. In Rainmeter, refresh and load the five skins again if needed." -ForegroundColor Green
 Read-Host "Press Enter to close"
